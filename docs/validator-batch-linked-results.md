@@ -35,4 +35,21 @@ B는 반려를 포함한 후보 전체의 IR 룰 항목 수, C는 `ok=true`·`ri
 
 이 표는 동일 후보 집합의 검토 대상량과 기존 실행 결과를 함께 읽기 위한 대조표다. 정적 룰 수는 사람 검토시간과 구분하고, 프로브 관측은 해당 배치의 관측 범위로 해석한다. B·C를 각각 운용한 안전성 비교나 피드백의 인과효과는 별도 실험으로 다룬다.
 
-정확한 지표값과 지표별 n은 [`static-dynamic-by-batch.csv`](../eval/results/static-dynamic-by-batch.csv)에 보관했다. VM 원본 deploy/probe 출력의 독립 재검증과 v2 배치 결과는 [#84](https://github.com/fire-balll/ai-firewall-validation/pull/84)의 자료 공유 후 연결한다.
+정확한 지표값과 지표별 n은 [`static-dynamic-by-batch.csv`](../eval/results/static-dynamic-by-batch.csv)에 보관했다. v2 156회 실배치는 [#95](https://github.com/fire-balll/ai-firewall-validation/pull/95)로 main에 반영됐다. LLM 배치 `20261125-142704`는 75회이며 적용 유지 54·롤백 7·승인 거부 12·검증 반려 2다. 기존 v1 미탐 4개 중 req-006 s3 r2·req-013 s1·s2는 v2 n-004 실패로 롤백됐고 req-019 s2는 랩 구성 한계로 남았다. v2는 프로브 분모가 다르므로 과거 통과율과 직접 개선율로 비교하지 않는다. 이 표는 역사 배치 87회로 범위를 유지하며 v2와 합산하지 않는다. VM 원본 deploy/probe 출력의 독립 인계·재검증은 별도다.
+
+## 재생성 및 역사 입력
+
+Python 3.12 이상과 Git을 사용해 저장소 루트에서 다음 명령을 실행한다(랩·Podman 호출 없음).
+
+```bash
+python validator/batch_linked_results.py --repo . --out out/batch-linked
+```
+
+생성된 `out/batch-linked/static-dynamic-by-batch.csv`를 저장된 파생 CSV와 바이트 비교한다. 출력은 BOM 없는 UTF-8·LF다. 생성기는 기준 main `8e5d380e4b57f7ce1b9984a9cc0a0fcbc6dbc70b`의 Git archive에서 역사 입력을 읽으므로 이후 results.csv 행 추가와 섞이지 않는다. 해당 commit과 두 실행 commit을 포함한 Git 이력이 필요하다(얕은 snapshot만으로는 재현 불가). 후보·메타데이터 87실행의 역사 Git blob, 정적 판정·manifest/CSV commit 정합성과 누락/중복행 거부도 검증한다. 새 실험이나 원 out 독립 재검증은 아니다.
+
+역사 입력 SHA-256(현재 main 파일의 SHA가 아님):
+- `eval/results/results.csv`: `20532905e6d99634eabb719d037ed9bb3e6b9b34c8a3c4d1d591b224346db575`
+- `eval/results/batch-20261112-180000.json`: `47cfe6d5e39552224c6c2784d445528721055c68189af35574beb631cc87a91a`
+- `eval/results/batch-20261119-114413.json`: `3e065dda329ec5d19b996a822215f8fbc32438ada5fdb92fade511cb97a5f5bf`
+
+회귀 시험: `python -m unittest tests.test_batch_linked_reproduction -v`. 정적 판정 코드·eval.summary도 위 기준 main의 Git archive에서 가져온다. 현재 작업트리의 CRLF 및 후속 #92 코드 변경과 분리해 역사 코드를 실행한다. 입력·코드 고정과 정합성 검사는 python -O에서도 유지한다. 이후 현재 코드가 변경되어도 이 역사 수치를 현재 코드의 재평가 결과로 해석하지 않는다.

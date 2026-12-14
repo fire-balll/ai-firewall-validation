@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="208" viewBox="0 0 720 208" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-label="후보 종류별 실행 결과">
+<rect width="720" height="208" fill="#fcfcfb"/>
+<text x="24" y="32" font-size="18" font-weight="600" fill="#0b0b0b">후보 종류별 실행 결과</text>
+<rect x="150" y="52" width="12" height="12" rx="2" fill="#2a78d6"/><text x="168" y="62" font-size="13" fill="#52514e">적용 유지</text>
+<rect x="250" y="52" width="12" height="12" rx="2" fill="#eb6834"/><text x="268" y="62" font-size="13" fill="#52514e">롤백</text>
+<rect x="308" y="52" width="12" height="12" rx="2" fill="#1baf7a"/><text x="326" y="62" font-size="13" fill="#52514e">승인 거부</text>
+<rect x="408" y="52" width="12" height="12" rx="2" fill="#eda100"/><text x="426" y="62" font-size="13" fill="#52514e">검증 반려</text>
+<rect x="508" y="52" width="12" height="12" rx="2" fill="#e87ba4"/><text x="526" y="62" font-size="13" fill="#52514e">실행 실패</text>
+<text x="138" y="99" font-size="13" fill="#0b0b0b" text-anchor="end">정답</text>
+<path d="M150,84 H646.0 Q650.0,84 650.0,88 V100 Q650.0,104 646.0,104 H150 Z" fill="#2a78d6"><title>정답 · 적용 유지 66회 (100%)</title></path>
+<text x="658" y="99" font-size="13" fill="#52514e">66회</text>
+<text x="138" y="135" font-size="13" fill="#0b0b0b" text-anchor="end">오류 주입</text>
+<path d="M150,120 H513.0793650793651 Q513.0793650793651,120 513.0793650793651,120 V140 Q513.0793650793651,140 513.0793650793651,140 H150 Z" fill="#eb6834"><title>오류 주입 · 롤백 138회 (73%)</title></path>
+<path d="M515.0793650793651,120 H646.0 Q650.0,120 650.0,124 V136 Q650.0,140 646.0,140 H515.0793650793651 Z" fill="#1baf7a"><title>오류 주입 · 승인 거부 51회 (27%)</title></path>
+<text x="658" y="135" font-size="13" fill="#52514e">189회</text>
+<text x="138" y="171" font-size="13" fill="#0b0b0b" text-anchor="end">AI 후보</text>
+<path d="M150,156 H513.3846153846154 Q513.3846153846154,156 513.3846153846154,156 V176 Q513.3846153846154,176 513.3846153846154,176 H150 Z" fill="#2a78d6"><title>AI 후보 · 적용 유지 57회 (73%)</title></path>
+<path d="M515.3846153846154,156 H558.2564102564103 Q558.2564102564103,156 558.2564102564103,156 V176 Q558.2564102564103,176 558.2564102564103,176 H515.3846153846154 Z" fill="#eb6834"><title>AI 후보 · 롤백 7회 (9%)</title></path>
+<path d="M560.2564102564103,156 H635.1794871794872 Q635.1794871794872,156 635.1794871794872,156 V176 Q635.1794871794872,176 635.1794871794872,176 H560.2564102564103 Z" fill="#1baf7a"><title>AI 후보 · 승인 거부 12회 (15%)</title></path>
+<path d="M637.1794871794872,156 H646.0 Q650.0,156 650.0,160 V172 Q650.0,176 646.0,176 H637.1794871794872 Z" fill="#eda100"><title>AI 후보 · 검증 반려 2회 (3%)</title></path>
+<text x="658" y="171" font-size="13" fill="#52514e">78회</text>
+</svg>

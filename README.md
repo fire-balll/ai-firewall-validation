@@ -30,6 +30,15 @@ LLM이 만든 방화벽 룰을 격리 랩에서 **정적·동적으로 검증**�
 
 ## 파이프라인
 
+![시스템 아키텍처](docs/figures/architecture.png)
+
+후보 룰은 각자 PC의 로컬 LLM(Ollama)으로 만들어 저장소에 커밋한다.
+검증 VM이 배치로 정적 검증부터 Podman 격리 랩 적용·감시·롤백까지 돌린다.
+실험에서는 고위험 후보를 사람이 보지 않고 일괄 거부로 처리했다.
+
+<details>
+<summary>단계 흐름 (텍스트)</summary>
+
 ```mermaid
 flowchart TD
     S["시나리오<br/>요구사항 · 정답 · 프로브"] --> G["LLM 생성<br/>qwen2.5:14b"]
@@ -47,6 +56,8 @@ flowchart TD
     R2 --> F
     F -.->|2라운드 재생성| G
 ```
+
+</details>
 
 | 단계 | 하는 일 |
 | --- | --- |

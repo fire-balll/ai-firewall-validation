@@ -33,8 +33,13 @@ LLM이 만든 방화벽 룰을 격리 랩에서 **정적·동적으로 검증**�
 ![시스템 아키텍처](docs/figures/architecture.png)
 
 후보 룰은 각자 PC의 로컬 LLM(Ollama)으로 만들어 저장소에 커밋한다.
+오류 주입 룰셋(`mutations/`)은 LLM이 아니라 팀이 직접 작성했다.
 검증 VM이 배치로 정적 검증부터 Podman 격리 랩 적용·감시·롤백까지 돌린다.
 실험에서는 고위험 후보를 사람이 보지 않고 일괄 거부로 처리했다.
+
+피드백은 배치를 돌린 머신에서 `eval/feedback.py`가 실행 산출물(`validation.json`·`deploy.json`)을 읽어 만들고 `generated/`에 커밋한다.
+2라운드 후보는 이 피드백으로 팀원 PC의 LLM이 다시 만든다(`generate.py --feedback`).
+커밋된 피드백 12개는 모두 Mac rootless 랩 배치(#47, #71 → #73)에서 나왔다.
 
 <details>
 <summary>단계 흐름 (텍스트)</summary>
@@ -42,7 +47,7 @@ LLM이 만든 방화벽 룰을 격리 랩에서 **정적·동적으로 검증**�
 ```mermaid
 flowchart TD
     S["시나리오<br/>요구사항 · 정답 · 프로브"] --> G["LLM 생성<br/>qwen2.5:14b"]
-    M["오류 주입 룰셋<br/>12개 유형 63개"] --> V
+    M["오류 주입 룰셋 (직접 작성)<br/>12개 유형 63개"] --> V
     G --> V["정적 검증<br/>문법 · 범위 · 룰 충돌"]
     V -->|형식 오류| R1["검증 반려"]
     V -->|고위험| H["사람 승인"]
@@ -52,8 +57,9 @@ flowchart TD
     D --> P["프로브로 감시<br/>TCP · UDP · ICMP"]
     P -->|모두 통과| OK["적용 유지"]
     P -->|기대와 다름| RB["자동 롤백"]
-    RB --> F["피드백 JSON"]
+    R1 --> F["피드백 JSON<br/>feedback.py → generated/ 커밋"]
     R2 --> F
+    RB --> F
     F -.->|2라운드 재생성| G
 ```
 
